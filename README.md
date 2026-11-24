@@ -7,6 +7,34 @@ Plano e requisitos: [`docs/plano/00-visao-geral.md`](docs/plano/00-visao-geral.m
 tarefas: [Project @sala](https://github.com/users/igorSeberino/projects/3) ·
 registro de IA: [`docs/registro-ia.md`](docs/registro-ia.md)
 
+## Passo a passo: montar e ligar o sistema
+
+Para outra pessoa montar do zero. Os detalhes de cada passo estão nas seções indicadas.
+
+**Materiais:** ESP32 DevKit de 30 pinos · sensor DHT11 (solto, 4 pernas) · LED de 5 mm ·
+resistor de 10 kΩ (marrom, preto, laranja) · resistor de 220 Ω a 1 kΩ (usamos 1 kΩ: marrom,
+preto, vermelho) · protoboard de 830 furos · 4 jumpers macho-macho · cabo micro-USB **de dados** ·
+computador com a Arduino IDE 2 · celular com hotspot de 2,4 GHz.
+
+1. **Montar o circuito** seguindo a tabela "Montagem usada pela equipe" da §5. Antes de ligar:
+   nada no pino VIN, DHT11 com as costas lisas viradas para os fios, perna curta do LED na
+   fileira do GND.
+2. **Preparar a Arduino IDE** (uma vez): placa **esp32** da Espressif (*ESP32 Dev Module*) e as
+   bibliotecas **PubSubClient** e **DHT sensor library** com a dependência **Adafruit Unified
+   Sensor** (§8).
+3. **Configurar o Wi-Fi:** copiar `firmware/monitor_sala/config.example.h` para `config.h` e
+   preencher `WIFI_SSID` e `WIFI_SENHA`. A rede precisa ser de 2,4 GHz e sem página de login; o
+   hotspot do celular serve (no iPhone, ligar "Maximizar compatibilidade").
+4. **Gravar:** abrir `firmware/monitor_sala/monitor_sala.ino`, escolher a porta COM da placa e
+   enviar. No Monitor Serial (115200) devem aparecer `Wi-Fi conectado`, `Broker conectado.` e
+   `Temperatura: … °C (publicada)` a cada 5 s.
+5. **Abrir o dashboard:** duplo clique em `dashboard/index.html`. Em alguns segundos aparecem
+   "Broker: conectado", "Dispositivo: online" e a temperatura.
+6. **Testar o comando:** clicar em **Ligar** e **Desligar**. O LED muda e o texto do ventilador
+   confirma o estado.
+
+Se algo não funcionar, ver "Problemas que já tivemos" na §8 e os testes de queda na §10.
+
 ## 1. Uso escolhido
 
 Um ESP32 mede a temperatura de uma sala a cada 5 segundos e publica a leitura por MQTT. O

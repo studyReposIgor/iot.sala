@@ -207,6 +207,10 @@ void setup() {
 
   WiFi.mode(WIFI_STA);  // só cliente de uma rede, sem criar ponto de acesso
   WiFi.begin(WIFI_SSID, WIFI_SENHA);
+  // Potência de transmissão reduzida: no teste de 18/11 a placa reiniciava logo ao conectar,
+  // porque o pico de corrente do Wi-Fi derrubava a alimentação pelo USB. Com o roteador ou
+  // hotspot a poucos metros, 8,5 dBm sobra.
+  WiFi.setTxPower(WIFI_POWER_8_5dBm);
   ultimaTentativaWifi = millis();
   Serial.println("Conectando ao Wi-Fi " WIFI_SSID "...");
 
