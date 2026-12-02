@@ -254,3 +254,21 @@ temperatura chegando a cada 5 s; segurando o sensor, ela subiu de 23,0 para 26,7
 ![Dashboard com Ventilador DESLIGADO](docs/evidencias/etapa3-dashboard-desligado.png)
 
 ![LED apagado na protoboard com o dashboard mostrando DESLIGADO](docs/evidencias/etapa3-led-desligado.jpg)
+
+## 10. Testes do sistema inteiro (18/11 a 25/11)
+
+Os resultados esperados foram escritos antes, nas issues #2 a #6. Os tempos vêm do Monitor
+Serial e de um cliente MQTT registrando os tópicos da equipe com o horário de cada mensagem.
+
+| Cenário | O que foi feito | Esperado | O que aconteceu | Tempo até voltar |
+|---|---|---|---|---|
+| Leitura | Placa ligada no hotspot, painel aberto | Mesmo valor no Serial e no painel, a cada 5 s | `Temperatura: 23.2 °C (publicada)` no Serial e 23,2 °C no painel | — |
+| Comando | `ON`, `abc` e `OFF` no tópico de comando; Ligar e Desligar no painel | LED e texto mudam; `abc` não muda nada | `LIGADO` e `DESLIGADO` em ~1 s; `abc` ignorado | — |
+| Queda do Wi-Fi | Hotspot desligado por ~40 s e religado | "Dispositivo desconectado" em até 30 s; volta sozinho, sem reset | Serial: `Wi-Fi caiu.` e uma tentativa a cada 5 s; `status = offline` 22 s após a última mensagem | ~2 s depois que o hotspot voltou: `online` e o estado republicados |
+| Queda de energia | Cabo USB tirado com o LED ligado e recolocado | "Dispositivo desconectado" em até 30 s; volta com o LED apagado | `status = offline` 22 s após a última mensagem | Ao religar: `online` e `DESLIGADO`, LED apagado |
+| Queda do broker | Dados móveis do iPhone desligados com o hotspot ligado | Wi-Fi ok, broker fora; volta sozinho | Não deu para separar: o iPhone desliga o hotspot junto com os dados, então o cenário ficou igual à queda do Wi-Fi. A reconexão ao broker é a mesma (`manterMqtt()`, a cada 5 s) | — |
+
+Problema encontrado e resolvido: em 18/11 a placa reiniciava logo ao conectar no Wi-Fi e a
+porta USB sumia do PC. Era o pico de corrente da transmissão derrubando a alimentação pelo
+USB. A placa foi regravada com a potência do Wi-Fi reduzida (`WiFi.setTxPower`) e passou nos
+testes de 25/11.
